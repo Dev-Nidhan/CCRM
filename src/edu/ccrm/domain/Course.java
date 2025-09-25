@@ -1,44 +1,57 @@
 package edu.ccrm.domain;
 
 public class Course {
-    private String code;
+    private final CourseCode code;
     private String title;
     private int credits;
-    private String instructor;
+    private Instructor instructor;
     private Semester semester;
     private String department;
+    private boolean active = true;
 
-    private Course(Builder builder) {
-        this.code = builder.code;
-        this.title = builder.title;
-        this.credits = builder.credits;
-        this.instructor = builder.instructor;
-        this.semester = builder.semester;
-        this.department = builder.department;
+    public Course(CourseCode code, String title, int credits, Instructor instructor, Semester semester, String department) {
+        this.code = code;
+        this.title = title;
+        this.credits = credits;
+        this.instructor = instructor;
+        this.semester = semester;
+        this.department = department;
     }
 
-    public static class Builder {
-        private String code;
-        private String title;
-        private int credits;
-        private String instructor;
-        private Semester semester;
-        private String department;
+    public CourseCode getCode() {
+        return code;
+    }
 
-        public Builder code(String code) { this.code = code; return this; }
-        public Builder title(String title) { this.title = title; return this; }
-        public Builder credits(int credits) { this.credits = credits; return this; }
-        public Builder instructor(String instructor) { this.instructor = instructor; return this; }
-        public Builder semester(Semester semester) { this.semester = semester; return this; }
-        public Builder department(String department) { this.department = department; return this; }
+    public String getTitle() {
+        return title;
+    }
 
-        public Course build() {
-            return new Course(this);
-        }
+    public int getCredits() {
+        return credits;
+    }
+
+    public Instructor getInstructor() {
+        return instructor;
+    }
+
+    public Semester getSemester() {
+        return semester;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void deactivate() {
+        this.active = false;
     }
 
     @Override
     public String toString() {
-        return code + " - " + title + " (" + credits + " credits)";
+        return String.format("%s: %s (%d credits) [%s, %s, %s]", code, title, credits, instructor.getFullName(), semester, department);
     }
 }

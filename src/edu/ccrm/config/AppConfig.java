@@ -1,10 +1,13 @@
 package edu.ccrm.config;
 
+// Singleton Pattern for config
 public class AppConfig {
     private static AppConfig instance;
-    private String dataPath = "data/";
+    private String dataFolder;
 
-    private AppConfig() {}
+    private AppConfig() {
+        dataFolder = "./data";
+    }
 
     public static AppConfig getInstance() {
         if (instance == null) {
@@ -13,7 +16,7 @@ public class AppConfig {
         return instance;
     }
 
-    public String getDataPath() {
-        return dataPath;
+    public String getDataFolder() {
+        return dataFolder;
     }
 }
